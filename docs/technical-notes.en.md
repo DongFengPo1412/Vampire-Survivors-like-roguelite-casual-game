@@ -1,6 +1,6 @@
 # ROGue Survivor — Technical notes
 
-[简体中文](technical-notes.zh-CN.md) · **English** · [日本語](technical-notes.ja.md) · [Overview](../README_EN.md)
+[简体中文](technical-notes.zh-CN.md) · **English** · [日本語](technical-notes.ja.md) · [Overview](../README.md)
 
 <a id="source-map"></a>
 
