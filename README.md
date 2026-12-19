@@ -51,7 +51,7 @@ All 19 C# scripts were read and scene/prefab/five-item/animation links inspected
 1. Open the Assets/Packages/ProjectSettings root using the recorded **Unity 2022.3.17f1c1**.
 2. Restore locked packages; inspect URP 14.0.9, Input System 1.7.0, and Cinemachine 2.9.7.
 3. Open `Assets/Scenes/SampleScene.unity`, inspect references/input, enter Play, and click Start.
-4. WASD/arrows move, mouse aims, held left fires, Esc pauses, and cards select upgrades. [Detailed setup](docs/setup.en.md).
+4. Move with WASD or the arrow keys. Start with the orbiting weapon, then select the pistol on level-up to aim with the mouse and hold the left button to fire. Esc pauses or resumes play. [Detailed setup](docs/setup.en.md).
 
 ## Limits and further work
 
@@ -71,4 +71,4 @@ The 2026-10 revision removes the Jump-to-upgrade debug path, bases shoe multipli
 
 All 19 application C# scripts compile with the installed Unity 2022.3.17f1c1 Roslyn compiler and existing assembly references, with outputs isolated in task cache. No Editor, Play Mode, platform export or Profiler run occurred. Enemy/terrain contact, all shoe levels and non-divisor orbit counts still need gameplay validation.
 
-The actual `LevelUp.Next` passes 500 selections across five availability scenarios using isolated Unity-interface stubs: normal, heal only, two remaining, no eligible item and fewer than three inputs. All 19 application C# scripts also compile. The [standalone harness](Tests/UpgradeSelectionRegression.cs) is outside Assets and does not replace Play Mode.
+Two standalone tests use Unity API stubs. [Upgrade selection](Tests/UpgradeSelectionRegression.cs) passed 500 draws across five availability scenarios. [Game state](Tests/GameStateRegression.cs) passed eight scenarios covering pause, result transitions and retry. Play Mode validation is still pending.

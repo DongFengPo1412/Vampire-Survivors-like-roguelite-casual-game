@@ -51,7 +51,7 @@ flowchart LR
 1. 使用项目记录的 **Unity 2022.3.17f1c1** 打开包含Assets、Packages、ProjectSettings的根目录。
 2. 让Package Manager恢复锁定包，核对URP14.0.9、Input System1.7.0和Cinemachine2.9.7。
 3. 打开`Assets/Scenes/SampleScene.unity`，确认控制器、场景引用和输入设置，进入Play后点击开始。
-4. WASD／方向键移动，鼠标瞄准、左键持续开火，Esc暂停，点击升级卡选择。[完整步骤](docs/setup.zh-CN.md)。
+4. 用 WASD 或方向键移动。开局使用环绕武器，升级时选到手枪后可用鼠标瞄准、按住左键射击。Esc 暂停或继续游戏。[完整步骤](docs/setup.zh-CN.md)。
 
 ## 实现边界与后续
 
@@ -71,4 +71,4 @@ flowchart LR
 
 使用本机Unity 2022.3.17f1c1自带Roslyn和现有程序集引用，完整编译19个应用C#脚本通过，输出全部在隔离缓存。未启动Editor、运行Play Mode、导出平台包或执行Profiler；测试仍需覆盖敌人接触/地形接触、鞋子各级和非整除数量环绕布局。
 
-本轮另用实际 `LevelUp.Next` 和隔离的 Unity 接口替身，对 5 种候选状态执行 500 轮选择检查：正常、只剩治疗、仅两项、没有有效项及不足三项输入；均通过。19 个应用 C# 脚本仍编译通过。测试源码在 [Tests](Tests/UpgradeSelectionRegression.cs)，不位于 Assets，也不替代 Play Mode。
+两套独立测试使用 Unity 接口替身。[升级选择](Tests/UpgradeSelectionRegression.cs)在 5 种候选状态下完成 500 次抽取，[游戏状态](Tests/GameStateRegression.cs)覆盖暂停、结算和重试等 8 个场景，均通过。场景内行为仍需在 Play Mode 下验证。

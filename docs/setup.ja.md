@@ -63,7 +63,7 @@ Unity 2022.3.17f1c1付属Roslynと既存アセンブリ参照でアプリC#19本
 
 実際の `LevelUp.Next` をUnityインターフェースの隔離スタブで動かし、通常・治療のみ・残り2件・候補なし・入力3件未満の5状態を計500回検査しました。アプリC#19本のコンパイルも成功。[独立テスト](../Tests/UpgradeSelectionRegression.cs)はAssets外で、Play Modeの代わりではありません。
 
-独立プロジェクトには.NET 6 SDKが必要です。今回はSDKコマンドではなくUnity付属Roslyn/.NETで同じソースを実行しました。生成物はリポジトリ外へ出力します。
+両プロジェクトのターゲットは `net6.0` です。.NET 9 SDKと.NET 6ランタイムを使い、以下のコマンドでビルドと実行を確認しました。出力先はリポジトリ外です。
 
 [結果・一時停止の回帰](../Tests/GameStateRegression.cs)は現在の`GameManager.cs`と`Pause.cs`をUnityインターフェースのスタブと直接コンパイルします。勝敗の待機・完了、同一フレームの時間切れ/Esc、通常の一時停止再開、開始メニュー、強化、未表示PauseのHide、再試行を8場面で確認します。Unityシーン・録音・再生は実行せず、Play Mode検証は今後必要です。
 

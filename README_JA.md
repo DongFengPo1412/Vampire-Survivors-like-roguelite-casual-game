@@ -51,7 +51,7 @@ Build Settingsの有効ゲームシーンはSampleSceneのみです。300 s、HP
 1. Assets／Packages／ProjectSettingsを含むルートを記録版**Unity2022.3.17f1c1**で開きます。
 2. Package Managerで復元し、URP14.0.9、Input System1.7.0、Cinemachine2.9.7を確認します。
 3. SampleSceneを開いて参照・入力を照合し、Playで開始ボタンを押します。
-4. WASD／矢印で移動、マウス照準と左長押し、Escポーズ、カード選択です。[導入](docs/setup.ja.md)。
+4. WASDまたは矢印キーで移動します。初期武器は周回型です。レベルアップでピストルを選ぶと、マウスで狙い、左ボタンの長押しで連射できます。Escで一時停止・再開します。[操作手順](docs/setup.ja.md)。
 
 ## 制約と今後
 
@@ -71,4 +71,4 @@ Build Settingsの有効ゲームシーンはSampleSceneのみです。300 s、HP
 
 Unity 2022.3.17f1c1付属Roslynと既存アセンブリ参照でアプリC#19本のコンパイルが通過し、出力は隔離キャッシュ内です。Editor起動、Play Mode、プラットフォーム出力、Profilerは未実施です。敵・地形接触、靴の全段階、割り切れない周回個数は実プレイで確認が必要です。
 
-実際の `LevelUp.Next` をUnityインターフェースの隔離スタブで動かし、通常・治療のみ・残り2件・候補なし・入力3件未満の5状態を計500回検査しました。アプリC#19本のコンパイルも成功。[独立テスト](Tests/UpgradeSelectionRegression.cs)はAssets外で、Play Modeの代わりではありません。
+Unity APIのスタブを使い、[強化の抽選](Tests/UpgradeSelectionRegression.cs)は候補の残り方を変えた5条件で計500回、[ゲーム状態の遷移](Tests/GameStateRegression.cs)は一時停止・勝敗確定・再試行など8場面でテストに通りました。Play Modeでの確認は今後の課題です。
