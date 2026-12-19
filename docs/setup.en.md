@@ -65,7 +65,7 @@ The actual `LevelUp.Next` passes 500 selections across five availability scenari
 
 Both projects target `net6.0`. The commands below built and ran both test programs with the .NET 9 SDK and .NET 6 runtime, keeping the outputs outside the repository.
 
-The [result/pause regression](../Tests/GameStateRegression.cs) compiles the current `GameManager.cs` and `Pause.cs` with Unity-interface stubs. Eight scenarios cover win/loss delay and completion, timeout/Escape in one frame, normal pause/resume, the start menu, upgrades, hiding an unopened pause, and retry. It does not run a Unity scene or record/play audio; Play Mode acceptance remains pending.
+The [game-state regression](../Tests/GameStateRegression.cs) compiles `GameManager.cs` and `Pause.cs` with Unity API stubs. Its 11 scenarios include simultaneous kills, consecutive upgrades, ignoring experience during manual pause or game over, win/loss transitions, Escape and retry.
 
 ```powershell
 $task = Join-Path $env:USERPROFILE ('.codex\cache\tasks\game-check-' + [guid]::NewGuid().ToString('N'))

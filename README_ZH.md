@@ -33,7 +33,7 @@ flowchart LR
 | 战斗 | 环绕撬棍、速度10的实体枪弹、穿透计数、碰撞伤害、受击冲量与死亡动画。 |
 | 敌人与场地 | 四组刷怪参数；敌人沿玩家方向移动，四块Ground通过Area退出事件重定位。 |
 | 对象复用 | 三类预制体桶，线性寻找闲置对象；不足时Instantiate，失活后复用。 |
-| 成长 | 击杀直接加经验；五份ScriptableObject定义近战、手枪、手套、鞋、治疗；过滤满级非消耗品后，无放回抽取最多三项。 |
+| 成长 | 同一物理步的击杀全部计入经验，连续升级依次选择，手枪卡片显示升级后的伤害和累计穿透次数。五份ScriptableObject定义近战、手枪、手套、鞋、治疗；过滤满级非消耗品后，无放回抽取最多三项。 |
 | UI／音频 | HUD、暂停、升级与结算按钮；BGM及16个效果音播放通道，暂停／升级启用高通滤波。 |
 
 [源码、公式、场景参数和边界](docs/technical-notes.zh-CN.md)。Scanner计算最近敌人，但枪械实际瞄准鼠标，不使用自动锁敌。
@@ -71,4 +71,4 @@ flowchart LR
 
 使用本机Unity 2022.3.17f1c1自带Roslyn和现有程序集引用，完整编译19个应用C#脚本通过，输出全部在隔离缓存。未启动Editor、运行Play Mode、导出平台包或执行Profiler；测试仍需覆盖敌人接触/地形接触、鞋子各级和非整除数量环绕布局。
 
-两套独立测试使用 Unity 接口替身。[升级选择](Tests/UpgradeSelectionRegression.cs)在 5 种候选状态下完成 500 次抽取，[游戏状态](Tests/GameStateRegression.cs)覆盖暂停、结算和重试等 8 个场景，均通过。场景内行为仍需在 Play Mode 下验证。
+两套独立测试使用 Unity 接口替身。[升级选择](Tests/UpgradeSelectionRegression.cs)在 5 种候选状态下完成 500 次抽取，[游戏状态](Tests/GameStateRegression.cs)覆盖同批击杀、连续升级、暂停和结算等 11 个场景，均通过。

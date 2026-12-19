@@ -93,7 +93,6 @@ public class EnemyLogic : MonoBehaviour
             rigid.simulated = false;
             sprite.sortingOrder = 1;
             anim.SetBool("Dead", true);
-            GameManager.instance.kill++;
             GameManager.instance.GetExp();
 
             if (GameManager.instance.isLive)

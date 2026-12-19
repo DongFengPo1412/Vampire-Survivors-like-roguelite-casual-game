@@ -20,6 +20,7 @@ public class GameManager : MonoBehaviour
     [Header("# Game Control")]
     public bool isLive;
     public bool IsEnding { get; private set; }
+    private bool choosingUpgrade;
     public float gameTime;
     public float maxGameTime = 300; // set max time of the 1 game
 
@@ -122,17 +123,30 @@ public class GameManager : MonoBehaviour
 
     public void GetExp()
     {
-        if (!isLive) 
-            return;
-
+        // Other deaths from this physics step can arrive after Show has paused time.
+        if (IsEnding || (!isLive && !choosingUpgrade)) return;
+        kill++;
         exp++;
+        if (!choosingUpgrade) TryLevelUp();
+    }
 
-        if (exp == nextExp[Mathf.Min(level, nextExp.Length - 1)])
-        {
-            level++;
-            exp = 0;
-            uiLevelUp.Show();
-        }
+    private bool TryLevelUp()
+    {
+        int threshold = nextExp[Mathf.Min(level, nextExp.Length - 1)];
+        if (exp < threshold) return false;
+
+        exp -= threshold;
+        level++;
+        choosingUpgrade = true;
+        uiLevelUp.Show();
+        return true;
+    }
+
+    public void FinishUpgrade()
+    {
+        if (!choosingUpgrade || IsEnding) return;
+        choosingUpgrade = false;
+        if (!TryLevelUp()) ResumeGame();
     }
 
     // when leveling up / menu use pause game function 
@@ -145,7 +159,7 @@ public class GameManager : MonoBehaviour
     // unpause game
     public void ResumeGame()
     {
-        if (IsEnding) return;
+        if (IsEnding || choosingUpgrade) return;
         isLive = true;
         Time.timeScale = 1;
     }

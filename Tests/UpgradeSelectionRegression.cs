@@ -36,7 +36,7 @@ public class GameManager
 {
     public static GameManager instance = new GameManager();
     public void StopGame() { }
-    public void ResumeGame() { }
+    public void FinishUpgrade() { }
 }
 public class AudioManager
 {

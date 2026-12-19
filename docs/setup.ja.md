@@ -65,7 +65,7 @@ Unity 2022.3.17f1c1付属Roslynと既存アセンブリ参照でアプリC#19本
 
 両プロジェクトのターゲットは `net6.0` です。.NET 9 SDKと.NET 6ランタイムを使い、以下のコマンドでビルドと実行を確認しました。出力先はリポジトリ外です。
 
-[結果・一時停止の回帰](../Tests/GameStateRegression.cs)は現在の`GameManager.cs`と`Pause.cs`をUnityインターフェースのスタブと直接コンパイルします。勝敗の待機・完了、同一フレームの時間切れ/Esc、通常の一時停止再開、開始メニュー、強化、未表示PauseのHide、再試行を8場面で確認します。Unityシーン・録音・再生は実行せず、Play Mode検証は今後必要です。
+[ゲーム状態の回帰テスト](../Tests/GameStateRegression.cs)では `GameManager.cs` と `Pause.cs` を Unity API のスタブとともにコンパイルします。同時撃破、連続レベルアップ、手動停止中や終了後の経験値加算防止、勝敗確定、Esc、再試行など11場面を確認します。
 
 ```powershell
 $task = Join-Path $env:USERPROFILE ('.codex\cache\tasks\game-check-' + [guid]::NewGuid().ToString('N'))

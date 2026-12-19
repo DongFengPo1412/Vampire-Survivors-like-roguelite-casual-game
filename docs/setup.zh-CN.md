@@ -65,7 +65,7 @@ ProjectSettings的activeInputHandler=2，即新旧输入并存。PlayerInput用P
 
 两个测试项目均面向 `net6.0`。以下命令已使用 .NET 9 SDK 和 .NET 6 运行时完成构建与运行，产物写入仓库外的独立目录。
 
-[结算与暂停回归](../Tests/GameStateRegression.cs)直接编译当前`GameManager.cs`和`Pause.cs`，用Unity接口替身覆盖8种状态场景：胜/负等待与完成、同帧超时/Esc、正常暂停恢复、开始菜单、升级界面、未打开暂停的Hide及重试。它不运行Unity场景、录音或播放；完整Play Mode验收仍待执行。
+[结算与暂停回归](../Tests/GameStateRegression.cs)直接编译当前 `GameManager.cs` 和 `Pause.cs`，用 Unity 接口替身覆盖 11 个场景，包括同批击杀、连续升级、暂停或结算期间的经验保护、胜负结算、Esc 和重试。
 
 ```powershell
 $task = Join-Path $env:USERPROFILE ('.codex\cache\tasks\game-check-' + [guid]::NewGuid().ToString('N'))

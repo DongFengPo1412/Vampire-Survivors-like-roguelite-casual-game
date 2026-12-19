@@ -62,7 +62,8 @@ public class ObjectManager { }
 public class LevelUp : UnityEngine.MonoBehaviour
 {
     public void Select(int index) { }
-    public void Show() { }
+    public int Shown;
+    public void Show() { Shown++; GameManager.instance.StopGame(); }
 }
 public class Result : UnityEngine.MonoBehaviour
 {
@@ -93,6 +94,7 @@ public static class GameStateRegression
         UnityEngine.Time.timeScale = 1;
         var game = new GameManager
         {
+            nextExp = new[] { 3, 5, 10 },
             uiLevelUp = new LevelUp(), uiResult = new Result(),
             enemyCleaner = new UnityEngine.GameObject(), pause = new Pause(), isLive = live
         };
@@ -163,7 +165,32 @@ public static class GameStateRegression
         Check(UnityEngine.Time.timeScale == 1 && !game.isLive &&
               UnityEngine.SceneManagement.SceneManager.Loads == loads + 1, "Retry did not restore scene time");
 
-        Console.WriteLine("PASS: 8 state scenarios using actual GameManager.cs and Pause.cs; no Play Mode/audio/input.");
+        game = Fresh();
+        game.exp = game.kill = 2;
+        game.GetExp();
+        game.GetExp();
+        Check(!game.isLive && game.level == 1 && game.kill == 4 && game.exp == 1 &&
+              game.uiLevelUp.Shown == 1, "Same-step death was lost or selected a second upgrade");
+        game.FinishUpgrade();
+        Check(game.isLive && game.exp == 1, "Remainder lost on resume");
+
+        game = Fresh();
+        for (int i = 0; i < 9; i++) game.GetExp();
+        game.FinishUpgrade();
+        Check(!game.isLive && game.level == 2 && game.kill == 9 && game.exp == 1 &&
+              game.uiLevelUp.Shown == 2, "Queued upgrade skipped or resumed early");
+        game.FinishUpgrade();
+        Check(game.isLive && game.exp == 1 && UnityEngine.Time.timeScale == 1, "Queue did not drain");
+
+        game = Fresh();
+        game.pause.Show();
+        game.GetExp();
+        game.pause.Hide();
+        game.GameOver();
+        game.GetExp();
+        Check(game.kill == 0 && game.exp == 0, "Manual pause or game over accepted a kill");
+
+        Console.WriteLine("PASS: 11 state scenarios using actual GameManager.cs and Pause.cs.");
         return 0;
     }
 }

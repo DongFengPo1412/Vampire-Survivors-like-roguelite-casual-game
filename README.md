@@ -33,7 +33,7 @@ flowchart LR
 | Combat | Orbiting crowbars, speed 10 physical bullets, penetration counts, collision damage, knockback impulses, death animation. |
 | Enemies/terrain | Four spawn configurations; direct pursuit; four Ground chunks relocate on Area exit. |
 | Reuse | Three prefab buckets; linear inactive-object search, Instantiate when exhausted, reuse after deactivation. |
-| Progression | Kills directly grant experience; five ScriptableObjects define melee, pistol, gloves, shoes, heal; up to three eligible items are sampled without replacement. |
+| Progression | Kills in the same physics step all grant experience. Upgrades resolve in order and the pistol card previews damage and total pierces. Five ScriptableObjects define melee, pistol, gloves, shoes, heal; up to three eligible items are sampled without replacement. |
 | UI/audio | HUD/pause/upgrades/results; BGM and 16 SFX channels; high-pass filtering during pause/upgrades. |
 
 [Source, equations, scene parameters, and limits](docs/technical-notes.en.md). Scanner finds nearest targets, but current firearm aiming uses the mouse, not automatic targeting.
@@ -71,4 +71,4 @@ The 2026-10 revision removes the Jump-to-upgrade debug path, bases shoe multipli
 
 All 19 application C# scripts compile with the installed Unity 2022.3.17f1c1 Roslyn compiler and existing assembly references, with outputs isolated in task cache. No Editor, Play Mode, platform export or Profiler run occurred. Enemy/terrain contact, all shoe levels and non-divisor orbit counts still need gameplay validation.
 
-Two standalone tests use Unity API stubs. [Upgrade selection](Tests/UpgradeSelectionRegression.cs) passed 500 draws across five availability scenarios. [Game state](Tests/GameStateRegression.cs) passed eight scenarios covering pause, result transitions and retry. Play Mode validation is still pending.
+Two standalone tests use Unity API stubs. [Upgrade selection](Tests/UpgradeSelectionRegression.cs) passed 500 draws across five availability scenarios. [Game state](Tests/GameStateRegression.cs) passed 11 scenarios including simultaneous kills, consecutive upgrades, pause and result transitions.

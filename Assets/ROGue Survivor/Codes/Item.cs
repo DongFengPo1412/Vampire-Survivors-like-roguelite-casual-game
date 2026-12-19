@@ -13,6 +13,9 @@ public class Item : MonoBehaviour
     public bool CanUpgrade => data != null &&
         (data.itemType == ItemData.ItemType.Heal || level < data.damages.Length);
 
+    private float WeaponDamage => level == 0 ? data.baseDamage :
+        data.baseDamage + data.baseDamage * data.damages[level];
+
     Image icon;
     Text textLevel;
     Text textName;
@@ -37,8 +40,11 @@ public class Item : MonoBehaviour
         switch(data.itemType)
         {
             case ItemData.ItemType.Melee:
-            case ItemData.ItemType.Range:
                 textDesc.text = string.Format(data.itemDescription, data.damages[level] * 100, data.counts[level]);
+                break;
+            case ItemData.ItemType.Range:
+                int pierce = level == 0 ? data.baseCount : weapon.count + data.counts[level];
+                textDesc.text = string.Format(data.itemDescription, WeaponDamage, pierce);
                 break;
             case ItemData.ItemType.Glove:
             case ItemData.ItemType.Shoe:
@@ -65,13 +71,7 @@ public class Item : MonoBehaviour
                 }
                 else
                 {
-                    float nextDamage = data.baseDamage;
-                    int nextCount = 0;
-
-                    nextDamage += data.baseDamage * data.damages[level];
-                    nextCount += data.counts[level];
-
-                    weapon.LevelUp(nextDamage, nextCount);
+                    weapon.LevelUp(WeaponDamage, data.counts[level]);
                 }
                 level++;
                 break;

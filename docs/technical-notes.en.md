@@ -64,6 +64,8 @@ This function does not renormalize input or sample a cone around the player; zer
 
 Source uses floor(gameTime/60), clamped to the last entry; levelTime is unused. This is not exponential adaptive difficulty. Enemy death directly grants experience, without pickup/magnet systems. Thresholds are 3/5/10/20/40/60/80/100/120/200 and then capped at 200.
 
+Each kill increments both counters. Leveling up consumes only the current threshold. Further deaths in the same physics step still count. After each selection, any remaining experience can trigger another upgrade before play resumes. The pistol card previews damage and total pierces at each level (3/0, 5.1/1, 6/3, 7.2/6, 9/10).
+
 Five items retain the five-level settings, initial baseDamage/baseCount, later base×(1+damages[level]) and accumulated count. Shoes use the Awake-captured baseline (4 in the current scene), computing `BaseSpeed*(1+rate)` without compounding prior upgrades. Gloves still change orbit speed/fire interval.
 
 Eligible items are filtered before selection; heal remains reusable but appears at most once per round. Sample up to three without replacement, showing the available count when fewer remain. There is no duplicate heal fallback or rejection loop. Empty upgrade arrays do not disable consumables, and exhausted stale clicks are rejected. After 300 s, enemies are cleared and results follow a short delay. `IsEnding` protects result transitions and prevents duplicate win/loss routines. Escape resumes only an actual pause, never the start menu, upgrades or result delay. Timeout takes priority over Escape in the same frame; retry restores the time scale before reloading the scene.
