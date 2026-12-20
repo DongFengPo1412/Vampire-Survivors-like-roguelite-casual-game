@@ -41,7 +41,7 @@ p_{t+1}=p_t+v\,\frac{p_{player}-p_t}{\lVert p_{player}-p_t\rVert}\Delta t
 
 ObjectManager.Awake只分配空List数组，不创建实体。Get按桶foreach寻找非active对象，无闲置才Instantiate并加入List。单次查找最坏O(n)，池只增长无上限，也没有全局零分配承诺。Scanner每物理帧的CircleCastAll结果、卡牌数组、新Weapon/Gear与协程等也需Profiler检查。
 
-四个 Ground 地块各占 28 × 20 个单位。游戏运行时，`Reposition.LateUpdate` 根据玩家位置将各块移到最近的周期位置，横向周期为 56，纵向为 40。斜向跨角时可同时调整两轴。敌人仍通过退出 Area 触发重定位。
+四块 Ground 各占 28 × 20 个单位，横纵周期为 56 和 40。`Reposition.LateUpdate` 在 Cinemachine 更新后根据相机位置移动地块，结算期间也能覆盖相机缓动。每轴两块地形，到外缘的最小余量分别为 14 和 10 个单位。`GameManager` 在视野超出覆盖范围时提高整数像素倍率，每边预留一个源像素。3840 × 1080 的倍率从 6 调至 8，1920 × 1080 和 3440 × 1440 的倍率保持不变。敌人仍通过退出 Area 触发重定位。胜利时先把清场触发器移至玩家位置，再启用。
 
 活动敌人的离区处理直接相对自身平移：
 

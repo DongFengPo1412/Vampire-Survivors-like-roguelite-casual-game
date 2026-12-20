@@ -9,6 +9,12 @@ using UnityEngine;
 
 namespace UnityEngine
 {
+    public class DefaultExecutionOrder : Attribute { public DefaultExecutionOrder(int order) {} }
+    public class Camera
+    {
+        public static Camera main;
+        public Transform transform = new Transform();
+    }
     public struct Vector3
     {
         public float x, y, z;
@@ -119,6 +125,20 @@ public static class TerrainRegression
             CheckCoverage(tiles, new Vector3(sx * 14, sy * 10));
             CheckCoverage(tiles, new Vector3(-sx * 140, -sy * 100));
         }
+        var view = Camera.main = new Camera();
+        var ground = new[] { Make(-14, -10), Make(14, -10), Make(-14, 10), Make(14, 10) };
+        player.transform.position = new Vector3(16, 12);
+        view.transform.position = new Vector3(13, 9);
+        foreach (var tile in ground) update.Invoke(tile, null);
+        if (ground.Min(t => t.transform.position.x) != -14 || ground.Min(t => t.transform.position.y) != -10)
+            throw new Exception("Damped camera crossed a gap before reaching the seam");
+        GameManager.instance.isLive = false;
+        view.transform.position = new Vector3(15, 11);
+        foreach (var tile in ground) update.Invoke(tile, null);
+        if (ground.Min(t => t.transform.position.x) != 14 || ground.Min(t => t.transform.position.y) != 10)
+            throw new Exception("Terrain should follow camera settling during the ending");
+        GameManager.instance.isLive = true;
+        Camera.main = null;
         var enemy = Make(12, 5, "Enemy");
         player.inputVec = new Vector3(1, 0);
         update.Invoke(enemy, null);

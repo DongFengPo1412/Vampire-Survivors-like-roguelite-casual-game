@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.Experimental.Rendering.Universal;
 
 public class GameManager : MonoBehaviour
 {
@@ -32,9 +33,35 @@ public class GameManager : MonoBehaviour
     public int exp = 0;
     public int[] nextExp;
 
+    PixelPerfectCamera pixelCamera;
+    int referenceWidth, referenceHeight, lastWidth, lastHeight;
+
     void Awake()
     {
         instance = this;
+        Camera main = Camera.main;
+        if (main == null) return;
+        pixelCamera = main.GetComponent<PixelPerfectCamera>();
+        if (pixelCamera == null) return;
+        referenceWidth = pixelCamera.refResolutionX;
+        referenceHeight = pixelCamera.refResolutionY;
+        FitTerrain();
+    }
+
+    void FitTerrain()
+    {
+        if (pixelCamera == null || (lastWidth == Screen.width && lastHeight == Screen.height)) return;
+        lastWidth = Screen.width;
+        lastHeight = Screen.height;
+        if (lastWidth <= 0 || lastHeight <= 0) return;
+
+        // URP chooses the smaller integer zoom on the two axes. Keep the normal
+        // reference size where possible, reserving one source pixel per edge for snapping.
+        int ppu = pixelCamera.assetsPPU;
+        int zoom = Mathf.Max(Mathf.CeilToInt((float)lastWidth / (Reposition.TileWidth * ppu - 2)),
+                             Mathf.CeilToInt((float)lastHeight / (Reposition.TileHeight * ppu - 2)));
+        pixelCamera.refResolutionX = Mathf.Min(referenceWidth, lastWidth / zoom);
+        pixelCamera.refResolutionY = Mathf.Min(referenceHeight, lastHeight / zoom);
     }
 
     public void GameStart()
@@ -79,6 +106,7 @@ public class GameManager : MonoBehaviour
     IEnumerator GameWonRoutine()
     {
         isLive = false;
+        enemyCleaner.transform.position = player.transform.position;
         enemyCleaner.SetActive(true);
 
         yield return new WaitForSeconds(0.5f);
@@ -99,6 +127,7 @@ public class GameManager : MonoBehaviour
 
     void Update()
     {
+        FitTerrain();
         if (IsEnding) return;
         if (!isLive)
         {

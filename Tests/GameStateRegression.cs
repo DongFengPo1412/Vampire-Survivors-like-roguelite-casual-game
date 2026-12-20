@@ -6,8 +6,23 @@ using System.Collections.Generic;
 using System.Reflection;
 
 namespace Unity.VisualScripting { public class Unused { } }
+namespace UnityEngine.Experimental.Rendering.Universal
+{
+    public sealed class PixelPerfectCamera
+    {
+        public int assetsPPU = 18, refResolutionX = 135, refResolutionY = 170;
+    }
+}
 namespace UnityEngine
 {
+    public class Camera
+    {
+        public static Camera main;
+        public Experimental.Rendering.Universal.PixelPerfectCamera lens =
+            new Experimental.Rendering.Universal.PixelPerfectCamera();
+        public T GetComponent<T>() where T : class => lens as T;
+    }
+    public static class Screen { public static int width, height; }
     public class MonoBehaviour
     {
         public GameObject gameObject = new GameObject();
@@ -26,17 +41,17 @@ namespace UnityEngine
         public Transform transform = new Transform();
         public void SetActive(bool value) { activeSelf = value; }
     }
-    public class Transform { public Vector3 localScale = Vector3.zero; }
+    public class Transform { public Vector3 position, localScale = Vector3.zero; }
     public class RectTransform : Transform { }
     public struct Vector3
     {
-        int value;
+        public float x, y, z;
         public static Vector3 zero => new Vector3();
-        public static Vector3 one => new Vector3 { value = 1 };
-        public static bool operator ==(Vector3 a, Vector3 b) => a.value == b.value;
+        public static Vector3 one => new Vector3 { x = 1, y = 1, z = 1 };
+        public static bool operator ==(Vector3 a, Vector3 b) => a.x == b.x && a.y == b.y && a.z == b.z;
         public static bool operator !=(Vector3 a, Vector3 b) => !(a == b);
         public override bool Equals(object obj) => obj is Vector3 v && this == v;
-        public override int GetHashCode() => value;
+        public override int GetHashCode() => HashCode.Combine(x, y, z);
     }
     public static class Time { public static float timeScale = 1, deltaTime = .016f; }
     public enum KeyCode { Escape }
@@ -45,7 +60,12 @@ namespace UnityEngine
         public static bool Escape;
         public static bool GetKeyDown(KeyCode key) => Escape;
     }
-    public static class Mathf { public static int Min(int a, int b) => Math.Min(a, b); }
+    public static class Mathf
+    {
+        public static int Min(int a, int b) => Math.Min(a, b);
+        public static int Max(int a, int b) => Math.Max(a, b);
+        public static int CeilToInt(float value) => (int)Math.Ceiling(value);
+    }
     public static class Application { public static void Quit() { } }
     public class WaitForSeconds { public WaitForSeconds(float seconds) { } }
 }
@@ -57,7 +77,8 @@ namespace UnityEngine.SceneManagement
         public static void LoadScene(int scene) { Loads++; }
     }
 }
-public class Player { }
+public class Player { public UnityEngine.Transform transform = new UnityEngine.Transform(); }
+public static class Reposition { public const int TileWidth = 28, TileHeight = 20; }
 public class ObjectManager { }
 public class LevelUp : UnityEngine.MonoBehaviour
 {
@@ -94,7 +115,7 @@ public static class GameStateRegression
         UnityEngine.Time.timeScale = 1;
         var game = new GameManager
         {
-            nextExp = new[] { 3, 5, 10 },
+            player = new Player(), nextExp = new[] { 3, 5, 10 },
             uiLevelUp = new LevelUp(), uiResult = new Result(),
             enemyCleaner = new UnityEngine.GameObject(), pause = new Pause(), isLive = live
         };
@@ -105,7 +126,11 @@ public static class GameStateRegression
     static void EndingIgnoresInput(bool win)
     {
         var game = Fresh();
+        game.player.transform.position = new UnityEngine.Vector3 { x = 600, y = -750 };
         if (win) game.GameWon(); else game.GameOver();
+        Check(game.enemyCleaner.activeSelf == win &&
+              (!win || game.enemyCleaner.transform.position == game.player.transform.position),
+              "Cleaner should activate at the player only on victory");
         Check(!game.isLive && game.IsEnding && !game.uiResult.gameObject.activeSelf,
               "Ending must stop gameplay before the result delay");
         UnityEngine.Input.Escape = true;
@@ -122,8 +147,33 @@ public static class GameStateRegression
         Call(game, "Update");
         Check(!game.isLive, "Completed result resumed via Escape");
     }
+    static void CheckPixelCamera()
+    {
+        var game = Fresh(false);
+        var camera = UnityEngine.Camera.main = new UnityEngine.Camera();
+        UnityEngine.Screen.width = 3840;
+        UnityEngine.Screen.height = 1080;
+        Call(game, "Awake");
+        foreach (var (w,h) in new[] { (3840,1080), (1920,1080), (3440,1440), (5120,1440),
+                                      (1080,3840), (3840,1080), (1920,1080) })
+        {
+            UnityEngine.Screen.width = w;
+            UnityEngine.Screen.height = h;
+            Call(game, "Update");
+            var lens = camera.lens;
+            int zoom = Math.Max(1, Math.Min(w / lens.refResolutionX, h / lens.refResolutionY));
+            if (w == 1920 || w == 3440)
+                Check(lens.refResolutionX == 135 && lens.refResolutionY == 170, "Unexpected normal zoom");
+            Check(w / (float)zoom + 2 <= Reposition.TileWidth * lens.assetsPPU &&
+                  h / (float)zoom + 2 <= Reposition.TileHeight * lens.assetsPPU,
+                  $"Viewport exceeds terrain at {w}x{h}");
+        }
+        UnityEngine.Camera.main = null;
+    }
+
     public static int Main()
     {
+        CheckPixelCamera();
         EndingIgnoresInput(false);
         EndingIgnoresInput(true);
 
@@ -190,7 +240,7 @@ public static class GameStateRegression
         game.GetExp();
         Check(game.kill == 0 && game.exp == 0, "Manual pause or game over accepted a kill");
 
-        Console.WriteLine("PASS: 11 state scenarios using actual GameManager.cs and Pause.cs.");
+        Console.WriteLine("PASS: 11 state scenarios, remote cleaner and viewport resize checks.");
         return 0;
     }
 }

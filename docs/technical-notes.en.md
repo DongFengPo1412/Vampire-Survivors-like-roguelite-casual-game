@@ -41,7 +41,7 @@ Enemy triggers decrement bullet perforation and deactivate at -1: initial 0 perm
 
 ObjectManager.Awake allocates empty Lists only. Get linearly searches inactive entries, otherwise instantiates and appends. Worst-case search is O(n), capacity is unbounded, and no zero-allocation guarantee exists. Scanner's per-physics-frame CircleCastAll, card arrays, new Weapon/Gear, and coroutines also need profiling.
 
-The four Ground tiles each span 28 × 20 units. During play, `Reposition.LateUpdate` chooses the nearest copy of each tile relative to the player on both axes, with periods of 56 and 40. Crossing a corner can shift both axes at once. Enemy relocation still uses the Area exit event.
+The four 28 × 20 Ground tiles wrap at intervals of 56 and 40. `Reposition.LateUpdate` follows the camera after Cinemachine updates, including while it settles at the end of a run. With two tiles per axis, the minimum margin to the outer edge is 14 units horizontally and 10 vertically. `GameManager` raises the integer pixel zoom only when needed for coverage, with one source pixel of padding per edge. At 3840 × 1080 the zoom changes from 6 to 8. The 1920 × 1080 and 3440 × 1440 settings are unchanged. Enemy relocation still uses the Area exit event. At victory the cleanup trigger moves to the player before activation.
 
 An active enemy leaving the area is translated relative to itself:
 
