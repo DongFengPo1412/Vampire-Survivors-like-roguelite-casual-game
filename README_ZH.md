@@ -71,4 +71,4 @@ flowchart LR
 
 使用本机Unity 2022.3.17f1c1自带Roslyn和现有程序集引用，完整编译19个应用C#脚本通过，输出全部在隔离缓存。未启动Editor、运行Play Mode、导出平台包或执行Profiler；测试仍需覆盖敌人接触/地形接触、鞋子各级和非整除数量环绕布局。
 
-两套独立测试使用 Unity 接口替身。[升级选择](Tests/UpgradeSelectionRegression.cs)在 5 种候选状态下完成 500 次抽取，[游戏状态](Tests/GameStateRegression.cs)覆盖同批击杀、连续升级、暂停和结算等 11 个场景，均通过。
+当前三套独立回归测试使用 Unity 接口替身。[升级选择](Tests/UpgradeSelectionRegression.cs)在 5 种候选状态下完成 500 次抽取，[游戏状态](Tests/GameStateRegression.cs)覆盖同批击杀、连续升级、暂停和结算等 11 个场景，[地块与装备](Tests/TerrainRegression.cs)核对了 6,008 个地块位置、敌人重定位和 5 级手套效果。

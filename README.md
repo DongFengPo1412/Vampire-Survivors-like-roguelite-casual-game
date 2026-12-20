@@ -71,4 +71,4 @@ The 2026-10 revision removes the Jump-to-upgrade debug path, bases shoe multipli
 
 All 19 application C# scripts compile with the installed Unity 2022.3.17f1c1 Roslyn compiler and existing assembly references, with outputs isolated in task cache. No Editor, Play Mode, platform export or Profiler run occurred. Enemy/terrain contact, all shoe levels and non-divisor orbit counts still need gameplay validation.
 
-Two standalone tests use Unity API stubs. [Upgrade selection](Tests/UpgradeSelectionRegression.cs) passed 500 draws across five availability scenarios. [Game state](Tests/GameStateRegression.cs) passed 11 scenarios including simultaneous kills, consecutive upgrades, pause and result transitions.
+Three standalone regression suites use Unity API stubs. [Upgrade selection](Tests/UpgradeSelectionRegression.cs) covered 500 draws across five availability scenarios. [Game state](Tests/GameStateRegression.cs) covered 11 scenarios including simultaneous kills, consecutive upgrades, pause and result transitions. [Terrain and gear](Tests/TerrainRegression.cs) checked 6,008 positions, enemy repositioning and all five glove levels.

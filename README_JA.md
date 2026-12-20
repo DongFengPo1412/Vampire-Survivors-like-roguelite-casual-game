@@ -71,4 +71,4 @@ Build Settingsの有効ゲームシーンはSampleSceneのみです。300 s、HP
 
 Unity 2022.3.17f1c1付属Roslynと既存アセンブリ参照でアプリC#19本のコンパイルが通過し、出力は隔離キャッシュ内です。Editor起動、Play Mode、プラットフォーム出力、Profilerは未実施です。敵・地形接触、靴の全段階、割り切れない周回個数は実プレイで確認が必要です。
 
-Unity APIのスタブを使い、[強化の抽選](Tests/UpgradeSelectionRegression.cs)は候補の残り方を変えた5条件で計500回、[ゲーム状態の遷移](Tests/GameStateRegression.cs)は同時撃破・連続レベルアップ・一時停止・勝敗確定など11場面でテストに通りました。
+現在は Unity API のスタブを使った 3 組の回帰テストがあります。[強化の抽選](Tests/UpgradeSelectionRegression.cs)では候補の残り方を変えた 5 条件で計 500 回、[ゲーム状態の遷移](Tests/GameStateRegression.cs)では同時撃破・連続レベルアップ・一時停止・勝敗確定など 11 場面を検証しました。[地形と装備](Tests/TerrainRegression.cs)では地形の位置 6,008 ケース、敵の再配置、手袋の全 5 段階の効果を確認しました。
