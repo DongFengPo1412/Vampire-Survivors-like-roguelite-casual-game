@@ -15,7 +15,7 @@ MonoBehaviour:
   itemType: 2
   itemId: 2
   itemName: "\u79D1\u5B66\u5BB6\u624B\u5957"
-  itemDescription: "\u653B\u51FB\u901F\u5EA6\u63D0\u9AD8{0}%s\u3002"
+  itemDescription: "\u73AF\u7ED5\u901F\u5EA6 +{0}%\n\u5C04\u51FB\u95F4\u9694 -{0}%"
   itemIcon: {fileID: -201829820, guid: d71a3dc7aa20fad4f9a99fc76a9254ba, type: 3}
   baseDamage: 0
   baseCount: 0

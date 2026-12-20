@@ -67,10 +67,14 @@ ProjectSettings的activeInputHandler=2，即新旧输入并存。PlayerInput用P
 
 [结算与暂停回归](../Tests/GameStateRegression.cs)直接编译当前 `GameManager.cs` 和 `Pause.cs`，用 Unity 接口替身覆盖 11 个场景，包括同批击杀、连续升级、暂停或结算期间的经验保护、胜负结算、Esc 和重试。
 
+请在项目根目录运行下列命令。[地块与手套回归](../Tests/TerrainRegression.cs)检查四个斜向、反向移动、接缝临界点与敌人重定位，并读取 Item 2 资源核对五级手套效果。
+
 ```powershell
 $task = Join-Path $env:USERPROFILE ('.codex\cache\tasks\game-check-' + [guid]::NewGuid().ToString('N'))
 dotnet build Tests/UpgradeSelectionRegression.csproj -p:BaseIntermediateOutputPath="$task/upgrade-obj/" -p:OutputPath="$task/upgrade-bin/"
 dotnet "$task/upgrade-bin/UpgradeSelectionRegression.dll"
 dotnet build Tests/GameStateRegression.csproj -p:BaseIntermediateOutputPath="$task/state-obj/" -p:OutputPath="$task/state-bin/"
 dotnet "$task/state-bin/GameStateRegression.dll"
+dotnet build Tests/TerrainRegression.csproj -p:BaseIntermediateOutputPath="$task/terrain-obj/" -p:OutputPath="$task/terrain-bin/"
+dotnet "$task/terrain-bin/TerrainRegression.dll"
 ```

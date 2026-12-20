@@ -67,10 +67,14 @@ Both projects target `net6.0`. The commands below built and ran both test progra
 
 The [game-state regression](../Tests/GameStateRegression.cs) compiles `GameManager.cs` and `Pause.cs` with Unity API stubs. Its 11 scenarios include simultaneous kills, consecutive upgrades, ignoring experience during manual pause or game over, win/loss transitions, Escape and retry.
 
+Run from the project root. The [terrain and gear regression](../Tests/TerrainRegression.cs) checks all four diagonal directions, reversals, exact seams, enemy relocation and the five glove levels against the Item 2 asset.
+
 ```powershell
 $task = Join-Path $env:USERPROFILE ('.codex\cache\tasks\game-check-' + [guid]::NewGuid().ToString('N'))
 dotnet build Tests/UpgradeSelectionRegression.csproj -p:BaseIntermediateOutputPath="$task/upgrade-obj/" -p:OutputPath="$task/upgrade-bin/"
 dotnet "$task/upgrade-bin/UpgradeSelectionRegression.dll"
 dotnet build Tests/GameStateRegression.csproj -p:BaseIntermediateOutputPath="$task/state-obj/" -p:OutputPath="$task/state-bin/"
 dotnet "$task/state-bin/GameStateRegression.dll"
+dotnet build Tests/TerrainRegression.csproj -p:BaseIntermediateOutputPath="$task/terrain-obj/" -p:OutputPath="$task/terrain-bin/"
+dotnet "$task/terrain-bin/TerrainRegression.dll"
 ```

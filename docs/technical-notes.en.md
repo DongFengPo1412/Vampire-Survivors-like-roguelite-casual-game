@@ -41,7 +41,7 @@ Enemy triggers decrement bullet perforation and deactivate at -1: initial 0 perm
 
 ObjectManager.Awake allocates empty Lists only. Get linearly searches inactive entries, otherwise instantiates and appends. Worst-case search is O(n), capacity is unbounded, and no zero-allocation guarantee exists. Scanner's per-physics-frame CircleCastAll, card arrays, new Weapon/Gear, and coroutines also need profiling.
 
-The scene has four Ground chunks, not a 3×3 grid. Area exits translate horizontally 56 or vertically 40 based on relative position/input signs. Equal diffX/diffY outside the corner branch produces no movement. This specific rule is not a complete toroidal topology.
+The four Ground tiles each span 28 × 20 units. During play, `Reposition.LateUpdate` chooses the nearest copy of each tile relative to the player on both axes, with periods of 56 and 40. Crossing a corner can shift both axes at once. Enemy relocation still uses the Area exit event.
 
 An active enemy leaving the area is translated relative to itself:
 
@@ -66,7 +66,7 @@ Source uses floor(gameTime/60), clamped to the last entry; levelTime is unused. 
 
 Each kill increments both counters. Leveling up consumes only the current threshold. Further deaths in the same physics step still count. After each selection, any remaining experience can trigger another upgrade before play resumes. The pistol card previews damage and total pierces at each level (3/0, 5.1/1, 6/3, 7.2/6, 9/10).
 
-Five items retain the five-level settings, initial baseDamage/baseCount, later base×(1+damages[level]) and accumulated count. Shoes use the Awake-captured baseline (4 in the current scene), computing `BaseSpeed*(1+rate)` without compounding prior upgrades. Gloves still change orbit speed/fire interval.
+Five items retain the five-level settings, initial baseDamage/baseCount, later base×(1+damages[level]) and accumulated count. Shoes use the Awake-captured baseline (4 in the current scene), computing `BaseSpeed*(1+rate)` without compounding prior upgrades. The glove card shows the increase in orbit speed and decrease in firing interval separately. At level 5, orbit speed rises from 150 to 262.5°/s and the pistol interval falls from 0.5 to 0.125 s.
 
 Eligible items are filtered before selection; heal remains reusable but appears at most once per round. Sample up to three without replacement, showing the available count when fewer remain. There is no duplicate heal fallback or rejection loop. Empty upgrade arrays do not disable consumables, and exhausted stale clicks are rejected. After 300 s, enemies are cleared and results follow a short delay. `IsEnding` protects result transitions and prevents duplicate win/loss routines. Escape resumes only an actual pause, never the start menu, upgrades or result delay. Timeout takes priority over Escape in the same frame; retry restores the time scale before reloading the scene.
 

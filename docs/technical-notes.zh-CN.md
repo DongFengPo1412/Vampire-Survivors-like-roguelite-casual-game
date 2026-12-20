@@ -41,7 +41,7 @@ p_{t+1}=p_t+v\,\frac{p_{player}-p_t}{\lVert p_{player}-p_t\rVert}\Delta t
 
 ObjectManager.Awake只分配空List数组，不创建实体。Get按桶foreach寻找非active对象，无闲置才Instantiate并加入List。单次查找最坏O(n)，池只增长无上限，也没有全局零分配承诺。Scanner每物理帧的CircleCastAll结果、卡牌数组、新Weapon/Gear与协程等也需Profiler检查。
 
-当前场景是四个Ground块，不是3×3九块。Area退出时按相对距离与输入符号平移横56或纵40；diffX==diffY且不满足角落条件时不移动。不能把这一特定规则写成完整拓扑环面。
+四个 Ground 地块各占 28 × 20 个单位。游戏运行时，`Reposition.LateUpdate` 根据玩家位置将各块移到最近的周期位置，横向周期为 56，纵向为 40。斜向跨角时可同时调整两轴。敌人仍通过退出 Area 触发重定位。
 
 活动敌人的离区处理直接相对自身平移：
 
@@ -66,7 +66,7 @@ p'_{enemy}=p_{enemy}+30\,v_{input}+\epsilon,\qquad \epsilon_x,\epsilon_y\sim U(-
 
 每次击杀同时更新击杀数和经验。升级时仅扣除当前阈值，同一物理步内后续死亡仍计入经验；选择完成后，若余量足够则继续升级，否则恢复游戏。手枪卡片显示选取后的伤害与累计穿透次数，五级分别为 3/0、5.1/1、6/3、7.2/6、9/10。
 
-五种物品保留原五级配置、首次baseDamage/baseCount与后续base×(1+damages[level])、count累加。鞋子使用Awake捕获的基速（当前场景4），按 `BaseSpeed*(1+rate)` 计算，不叠乘上次结果；手套仍改变环绕速度/射击间隔。
+五种物品保留原五级配置、首次baseDamage/baseCount与后续base×(1+damages[level])、count累加。鞋子使用Awake捕获的基速（当前场景4），按 `BaseSpeed*(1+rate)` 计算，不叠乘上次结果。手套卡片分别显示环绕速度增幅和射击间隔降幅。满级时，环绕速度从 150 升至 262.5°/s，手枪射击间隔从 0.5 缩短至 0.125 秒。
 
 候选先过滤满级非消耗品，治疗作为可重复使用但每轮仅一个的候选；从有效池无放回选最多三项。少于三项时显示实际数量，无重复治疗回退，也不依赖重试循环。治疗不会因空的升级数组被禁用，过期的满级点击被拒绝。300 s后清场并延时结算。 结算由`IsEnding`保护，胜负只触发一次；Esc只恢复真正的暂停，不能恢复开局菜单、升级界面或结算等待。超时与Esc同帧时优先进入结算，重试在重新加载场景前恢复时间倍率。
 

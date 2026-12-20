@@ -67,10 +67,14 @@ Unity 2022.3.17f1c1付属Roslynと既存アセンブリ参照でアプリC#19本
 
 [ゲーム状態の回帰テスト](../Tests/GameStateRegression.cs)では `GameManager.cs` と `Pause.cs` を Unity API のスタブとともにコンパイルします。同時撃破、連続レベルアップ、手動停止中や終了後の経験値加算防止、勝敗確定、Esc、再試行など11場面を確認します。
 
+プロジェクトのルートで次のコマンドを実行します。[地形と手袋の回帰テスト](../Tests/TerrainRegression.cs)では斜め4方向、反転、境界上の位置、敵の再配置を確認し、Item 2 のアセットと手袋の全5段階の効果を照合します。
+
 ```powershell
 $task = Join-Path $env:USERPROFILE ('.codex\cache\tasks\game-check-' + [guid]::NewGuid().ToString('N'))
 dotnet build Tests/UpgradeSelectionRegression.csproj -p:BaseIntermediateOutputPath="$task/upgrade-obj/" -p:OutputPath="$task/upgrade-bin/"
 dotnet "$task/upgrade-bin/UpgradeSelectionRegression.dll"
 dotnet build Tests/GameStateRegression.csproj -p:BaseIntermediateOutputPath="$task/state-obj/" -p:OutputPath="$task/state-bin/"
 dotnet "$task/state-bin/GameStateRegression.dll"
+dotnet build Tests/TerrainRegression.csproj -p:BaseIntermediateOutputPath="$task/terrain-obj/" -p:OutputPath="$task/terrain-bin/"
+dotnet "$task/terrain-bin/TerrainRegression.dll"
 ```

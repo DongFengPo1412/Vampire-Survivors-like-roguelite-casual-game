@@ -31,7 +31,7 @@ flowchart LR
 | :--- | :--- |
 | Player/input | Input System movement messages and Rigidbody2D movement; mouse aiming, held-left firing subject to cooldown. |
 | Combat | Orbiting crowbars, speed 10 physical bullets, penetration counts, collision damage, knockback impulses, death animation. |
-| Enemies/terrain | Four spawn configurations; direct pursuit; four Ground chunks relocate on Area exit. |
+| Enemies/terrain | Four spawn configurations and direct pursuit. Four Ground tiles wrap independently on each axis, including at corners. |
 | Reuse | Three prefab buckets; linear inactive-object search, Instantiate when exhausted, reuse after deactivation. |
 | Progression | Kills in the same physics step all grant experience. Upgrades resolve in order and the pistol card previews damage and total pierces. Five ScriptableObjects define melee, pistol, gloves, shoes, heal; up to three eligible items are sampled without replacement. |
 | UI/audio | HUD/pause/upgrades/results; BGM and 16 SFX channels; high-pass filtering during pause/upgrades. |
@@ -44,7 +44,7 @@ flowchart LR
 
 See [historical upgrades, victory, and opening](docs/technical-notes.en.md#evidence). Screenshots are not load/FPS/GC measurements.
 
-All 19 C# scripts were read and scene/prefab/five-item/animation links inspected. Unity, executable builds, and Play Mode tests were not run.
+All 19 C# gameplay scripts compiled against the Unity assemblies. Standalone regressions covered 11 game states, 500 upgrade selections, 6,008 terrain positions and all five glove levels. [Test instructions](docs/setup.en.md).
 
 ## Open and play
 
