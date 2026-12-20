@@ -30,7 +30,7 @@ flowchart LR
 | System | Actual implementation |
 | :--- | :--- |
 | Player/input | Input System movement messages and Rigidbody2D movement; mouse aiming, held-left firing subject to cooldown. |
-| Combat | Orbiting crowbars, speed 10 physical bullets, penetration counts, collision damage, knockback impulses, death animation. |
+| Combat | Orbiting crowbars, physical bullets at speed 10, penetration counts, collision damage, knockback and death animation. A shot with no aim direction skips the bullet pool and firing sound. |
 | Enemies/terrain | Four spawn configurations and direct pursuit. Four Ground tiles wrap around the camera. The view scales to fit wide screens. Victory clears enemies near the player. |
 | Reuse | Three prefab buckets; linear inactive-object search, Instantiate when exhausted, reuse after deactivation. |
 | Progression | Kills in the same physics step all grant experience. Upgrades resolve in order and the pistol card previews damage and total pierces. Five ScriptableObjects define melee, pistol, gloves, shoes, heal; up to three eligible items are sampled without replacement. |

@@ -144,6 +144,8 @@ public class Weapon : MonoBehaviour
         Vector2 targetPos = new Vector2(targetPos3D.x, targetPos3D.y);
         Vector2 position2D = new Vector2(transform.position.x, transform.position.y);
         Vector2 dir = (targetPos - position2D).normalized;
+        if (dir == Vector2.zero)
+            return;
         
         Transform bullet = GameManager.instance.objectManager.Get(prefabId).transform;
         bullet.position = transform.position;
