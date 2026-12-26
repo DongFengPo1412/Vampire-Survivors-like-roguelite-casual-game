@@ -63,7 +63,7 @@ All 19 application C# scripts compile with the installed Unity 2022.3.17f1c1 Ros
 
 The actual `LevelUp.Next` passes 500 selections across five availability scenarios using isolated Unity-interface stubs: normal, heal only, two remaining, no eligible item and fewer than three inputs. All 19 application C# scripts also compile. The [standalone harness](../Tests/UpgradeSelectionRegression.cs) is outside Assets and does not replace Play Mode.
 
-Both projects target `net6.0`. The commands below built and ran both test programs with the .NET 9 SDK and .NET 6 runtime, keeping the outputs outside the repository.
+All three regression projects target `net6.0`. The commands below built and ran the three test programs with the .NET 9 SDK and .NET 6 runtime, keeping the outputs outside the repository.
 
 The [game-state regression](../Tests/GameStateRegression.cs) compiles `GameManager.cs` and `Pause.cs` with Unity API stubs. Its 11 scenarios include simultaneous kills, consecutive upgrades, ignoring experience during manual pause or game over, win/loss transitions, Escape and retry.
 

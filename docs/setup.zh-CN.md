@@ -63,7 +63,7 @@ ProjectSettings的activeInputHandler=2，即新旧输入并存。PlayerInput用P
 
 本轮另用实际 `LevelUp.Next` 和隔离的 Unity 接口替身，对 5 种候选状态执行 500 轮选择检查：正常、只剩治疗、仅两项、没有有效项及不足三项输入；均通过。19 个应用 C# 脚本仍编译通过。测试源码在 [Tests](../Tests/UpgradeSelectionRegression.cs)，不位于 Assets，也不替代 Play Mode。
 
-两个测试项目均面向 `net6.0`。以下命令已使用 .NET 9 SDK 和 .NET 6 运行时完成构建与运行，产物写入仓库外的独立目录。
+三个回归测试项目均面向 `net6.0`。以下命令已使用 .NET 9 SDK 和 .NET 6 运行时完成构建与运行，产物写入仓库外的独立目录。
 
 [结算与暂停回归](../Tests/GameStateRegression.cs)直接编译当前 `GameManager.cs` 和 `Pause.cs`，用 Unity 接口替身覆盖 11 个场景，包括同批击杀、连续升级、暂停或结算期间的经验保护、胜负结算、Esc 和重试。
 
